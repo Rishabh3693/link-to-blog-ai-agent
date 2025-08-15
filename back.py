@@ -6,7 +6,8 @@ import yt_dlp
 import re
 import os
 from blog_writer import generate_blog_post
-
+from script_writer import generate_script
+from sumarizer import generate_summary
 app = FastAPI()
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -77,13 +78,19 @@ def process_video(request: VideoRequest):
 
     transcript = fetch_youtube_transcript(video_id)
     if transcript:
-        blog_post = generate_blog_post(transcript)  # Call LangChain agent
+        blog_post = generate_blog_post(transcript)  # Generate blog post
+        summary = generate_summary(transcript)      # Generate summary
+        script = generate_script(transcript)        # Generate script
+
         return {
             "status": "success",
             "type": "transcript",
             "content": transcript,
-            "blog_post": blog_post
+            "blog_post": blog_post,
+            "summary": summary,
+            "script": script
         }
     
     audio_file = download_audio(request.url)
     return {"status": "success", "type": "audio", "file_path": audio_file}
+

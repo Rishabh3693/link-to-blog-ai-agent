@@ -20,8 +20,15 @@ export function VideoProcessor({}: VideoProcessorProps) {
   const [url, setUrl] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [outputType, setOutputType] = useState<'blog' | 'summary' | 'script'>('blog');
+
   const [blogContent, setBlogContent] = useState<string>('');
+  const [summaryContent, setSummaryContent] = useState<string>('');
+  const [scriptContent, setScriptContent] = useState<string>('');
+
   const [showBlogPanel, setShowBlogPanel] = useState(false);
+  const [showSummaryPanel, setShowSummaryPanel] = useState(false);
+  const [showScriptPanel, setShowScriptPanel] = useState(false);
+
   const { toast } = useToast();
 
   const validateUrl = (url: string): boolean => {
@@ -75,20 +82,22 @@ export function VideoProcessor({}: VideoProcessorProps) {
           title: "Transcript Ready",
           description: "The transcript was successfully retrieved.",
         });
-        console.log("Transcript:", data.content);
-        console.log("Blog Post:", data.blog_post);
 
-        // Show placeholder for now
         if (outputType === 'blog') {
-          setBlogContent(data.blog_post || "This is a placeholder blog post generated from the transcript...");
+          setBlogContent(data.blog_post || "Placeholder blog post...");
           setShowBlogPanel(true);
+        } else if (outputType === 'summary') {
+          setSummaryContent(data.summary || "Placeholder summary...");
+          setShowSummaryPanel(true);
+        } else if (outputType === 'script') {
+          setScriptContent(data.script || "Placeholder script...");
+          setShowScriptPanel(true);
         }
       } else if (data.type === "audio") {
         toast({
           title: "Audio Downloaded",
           description: "No transcript found, audio is ready for transcription.",
         });
-        console.log("Audio file path:", data.file_path);
       }
     } catch (error) {
       console.error("Error:", error);
@@ -102,11 +111,11 @@ export function VideoProcessor({}: VideoProcessorProps) {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(blogContent);
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
     toast({
       title: "Copied!",
-      description: "Blog post copied to clipboard.",
+      description: "Content copied to clipboard.",
     });
   };
 
@@ -180,45 +189,58 @@ export function VideoProcessor({}: VideoProcessorProps) {
         </div>
       </Card>
 
-      {/* Generated Blog Panel */}
+      {/* Blog Post Panel */}
       {showBlogPanel && (
         <Card className="glass shadow-glass p-6 space-y-4">
           <div className="flex justify-between items-center">
             <h3 className="text-lg font-semibold">Generated Blog Post</h3>
-            <Button variant="ghost" size="sm" onClick={handleCopy} className="gap-2">
+            <Button variant="ghost" size="sm" onClick={() => handleCopy(blogContent)} className="gap-2">
               <Copy className="h-4 w-4" /> Copy
             </Button>
           </div>
-          <Textarea
-            value={blogContent}
-            onChange={(e) => setBlogContent(e.target.value)}
-            rows={12}
-            className="resize-y"
-          />
+          <Textarea value={blogContent} onChange={(e) => setBlogContent(e.target.value)} rows={12} className="resize-y" />
+        </Card>
+      )}
+
+      {/* Summary Panel */}
+      {showSummaryPanel && (
+        <Card className="glass shadow-glass p-6 space-y-4">
+          <div className="flex justify-between items-center">
+            <h3 className="text-lg font-semibold">Generated Summary</h3>
+            <Button variant="ghost" size="sm" onClick={() => handleCopy(summaryContent)} className="gap-2">
+              <Copy className="h-4 w-4" /> Copy
+            </Button>
+          </div>
+          <Textarea value={summaryContent} onChange={(e) => setSummaryContent(e.target.value)} rows={8} className="resize-y" />
+        </Card>
+      )}
+
+      {/* Script Panel */}
+      {showScriptPanel && (
+        <Card className="glass shadow-glass p-6 space-y-4">
+          <div className="flex justify-between items-center">
+            <h3 className="text-lg font-semibold">Generated Script</h3>
+            <Button variant="ghost" size="sm" onClick={() => handleCopy(scriptContent)} className="gap-2">
+              <Copy className="h-4 w-4" /> Copy
+            </Button>
+          </div>
+          <Textarea value={scriptContent} onChange={(e) => setScriptContent(e.target.value)} rows={10} className="resize-y" />
         </Card>
       )}
 
       {/* Supported Platforms */}
       <Card className="glass shadow-glass p-6">
         <div className="text-center space-y-4">
-          <h3 className="text-lg font-semibold text-foreground">
-            Supported Platforms
-          </h3>
+          <h3 className="text-lg font-semibold text-foreground">Supported Platforms</h3>
           <div className="flex flex-wrap justify-center gap-4">
             {supportedPlatforms.map(({ name, icon: Icon, color }) => (
-              <Badge
-                key={name}
-                variant="secondary"
-                className="glass p-3 gap-2 text-foreground border-white/20"
-              >
+              <Badge key={name} variant="secondary" className="glass p-3 gap-2 text-foreground border-white/20">
                 <Icon className={`h-4 w-4 ${color}`} />
                 {name}
               </Badge>
             ))}
           </div>
-          <p className="text-sm text-muted-foreground">
-            More platforms coming soon!
-          </p>
+          <p className="text-sm text-muted-foreground">More platforms coming soon!</p>
         </div>
       </Card>
     </div>

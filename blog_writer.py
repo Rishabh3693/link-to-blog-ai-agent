@@ -15,13 +15,15 @@ def generate_blog_post(transcript: str) -> str:
 
     # Create the chat prompt
     prompt = ChatPromptTemplate.from_template("""
-    You are a skilled content writer. Based on the following transcript of a video, 
-    write a well-structured, engaging blog post with:
-    - A catchy title
-    - An introduction
-    - 3-5 key points with headers
-    - A conclusion
-
+    You are an advanced AI content creator with expertise in transforming video transcripts into engaging blog posts.
+    Your task is to analyze the following transcript from a video and craft a high-quality blog article that aligns with the video's theme.
+    Ensure the blog post includes: 
+    1.A captivating and SEO-optimized title that reflects the core message of the video.
+    2.A compelling introduction that hooks the reader and outlines the main topics to be discussed.
+    3.3-5 well-defined key points, each with clear headers that summarize the essential takeaways from the transcript.
+    Each section should be informative and maintain a consistent tone that resonates with the video's audience.
+    4.Use relevant quotes or anecdotes from the transcript to enhance credibility and engagement.
+    5.A strong conclusion that reinforces the main themes and encourages reader interaction, such as sharing thoughts or taking action.Be creative, maintain a coherent flow, and ensure the blog post is both informative and enjoyable to read.Below is the transcript you need to work from:
     Transcript:
     {transcript}
     """)
