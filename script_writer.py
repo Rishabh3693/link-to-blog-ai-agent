@@ -13,12 +13,27 @@ def generate_script(transcript: str) -> str:
 
     # Create the chat prompt
     prompt = ChatPromptTemplate.from_template("""
-    You are a skilled content writer. Based on the following transcript of a video, 
-    write a well-structured, engaging blog post with:
-    - A catchy title
-    - An introduction
-    - 3-5 key points with headers
-    - A conclusion
+    Role: Content Writer
+
+    Task: Revise and enhance the given text to improve clarity, coherence, and engagement while maintaining the original message.
+
+    Output Format:
+    - Provide a polished version of the text in paragraph form.
+    - Ensure that the final version does not exceed 300 words.
+
+    Tone: Formal and professional, suitable for an academic or business audience.
+
+    Instructions:
+    1. Read through the provided text carefully.
+    2. Identify areas that require clarification or rephrasing.
+    3. Enhance the overall flow and structure by reorganizing sentences or paragraphs as needed.
+    4. Eliminate any redundant phrases while ensuring that key information is preserved.
+    5. Use precise language and terminology appropriate for the intended audience.
+    6. If applicable, include transitions to improve the logical progression of ideas.
+
+    Example of Improvement:
+    - Original: "The meeting was about the project and we talked a lot."
+    - Revised: "The meeting focused on the project, during which extensive discussions were held regarding its objectives and timeline."
 
     Transcript:
     {transcript}
